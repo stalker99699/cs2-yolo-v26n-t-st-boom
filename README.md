@@ -12,7 +12,8 @@ ID 2 BOOM бомба
 https://www.kaggle.com/datasets/stalker9969/yolo-cs2-t-st-boom
 
 видео с демонстрации работы
-https://youtu.be/KLf7_6daiEk
+
+[![Видео с демонстрацией работы](https://img.youtube.com/vi/KLf7_6daiEk/maxresdefault.jpg)](https://youtu.be/KLf7_6daiEk)
 
 ## Star History
 
