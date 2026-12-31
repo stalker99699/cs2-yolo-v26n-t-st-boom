@@ -1,28 +1,42 @@
 # Yolo-cs-t-st
-это репозиторий с обученной моделью на yolov26n
 
-## Модели
+Репозиторий содержит обученную модель YOLOv26n для обнаружения объектов в Counter-Strike 2.
 
-- PyTorch: [`cs2-yolov26n-t-st-boom.pt`](cs2-yolov26n-t-st-boom.pt)
-- ONNX: [`cs2-yolov26n-t-st-boom.onnx`](cs2-yolov26n-t-st-boom.onnx)
+## 📊 О модели
 
-### 3 класса
+- **Датасет:** около 7 100 изображений с карт Dust2 и Mirage.
+- **Формат кадров:** Full HD; соотношения сторон 16:9 и 4:3 представлены примерно поровну (50/50).
+- **Архитектура:** YOLOv26n.
+- **Классы детекции:**
+  - `0` — T (террорист)
+  - `1` — CT (спецназовец)
+  - `2` — BOOM (бомба)
 
-ID 0 T террорист
+## 📦 Файлы моделей
 
-ID 1 CT спецназовец
+| Файл | Назначение | Особенности |
+|------|------------|-------------|
+| [`cs2-yolov26n-t-st-boom.onnx`](cs2-yolov26n-t-st-boom.onnx) | Инференс через ONNX Runtime | Подходит для запуска на CPU; доступность ускорения на GPU зависит от выбранного провайдера выполнения. |
+| [`cs2-yolov26n-t-st-boom.pt`](cs2-yolov26n-t-st-boom.pt) | Модель PyTorch для Ultralytics | Работает на CPU и GPU; для запуска на GPU укажите соответствующее устройство. |
 
-ID 2 BOOM бомба
+## 🚀 Пример использования `.pt`
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("cs2-yolov26n-t-st-boom.pt")
+results = model("image.jpg", device=0)  # device="cpu" для запуска на CPU
+results[0].show()
+```
 
 ## Авторы
 
 - [@stalker99699](https://github.com/stalker99699)
 - [@_Lavchuk_](https://github.com/_Lavchuk_)
 
-Поставьте лайк моему дата сету.(пж)
-https://www.kaggle.com/datasets/stalker9969/yolo-cs2-t-st-boom
+Датасет: https://www.kaggle.com/datasets/stalker9969/yolo-cs2-t-st-boom
 
-видео с демонстрации работы
+## 🎬 Демонстрация
 
 [![Видео с демонстрацией работы](https://img.youtube.com/vi/KLf7_6daiEk/maxresdefault.jpg)](https://youtu.be/KLf7_6daiEk)
 
